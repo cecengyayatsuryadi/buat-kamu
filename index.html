@@ -1,21 +1,58 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Bawain Makanan Hari Rabu!</title>
-    <!-- Import Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <title>Ada Sesuatu Buat Kamu ✨</title>
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tone.js untuk efek suara interaktif tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <!-- Google Fonts: Quicksand & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'wiggle': 'wiggle 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
+        /* Custom styling untuk latar belakang dan efek visual halus */
         body {
-            font-family: 'Nunito', sans-serif;
-            /* Food & Warm themed background */
-            background: linear-gradient(-45deg, #ff9966, #ffb347, #ffcc33, #ff9966);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            overflow: hidden; /* Prevent scrolling */
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 35%, #fae8ff 70%, #e0e7ff 100%);
+            background-size: 200% 200%;
+            animation: gradientBG 12s ease infinite;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
         @keyframes gradientBG {
@@ -24,171 +61,702 @@
             100% { background-position: 0% 50%; }
         }
 
-        .glass-card {
-            background: rgba(255, 255, 255, 0.65);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+        /* Animasi hati melayang di background */
+        .floating-heart {
+            position: fixed;
+            bottom: -10vh;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.45;
         }
 
-        #no-btn {
-            position: relative; 
-            transition: top 0.2s ease, left 0.2s ease, transform 0.2s ease;
-            z-index: 50;
-        }
-
-        #yes-btn {
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 40;
-        }
-
-        .emoji-float {
-            animation: bounce 2.5s infinite ease-in-out;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        /* Food Confetti styles */
-        .confetti {
-            position: absolute;
-            font-size: 28px;
-            animation: fall linear infinite;
-        }
-        @keyframes fall {
-            to { transform: translateY(100vh) rotate(720deg); }
-        }
-    </style>
-</head>
-<body class="h-screen w-screen flex flex-col items-center justify-center relative">
-
-    <!-- Container Utama -->
-    <div id="main-container" class="glass-card p-8 md:p-10 rounded-3xl shadow-2xl text-center max-w-sm w-11/12 relative transition-opacity duration-500">
-        
-        <!-- Gambar/Emoji Lucu -->
-        <div class="text-7xl mb-4 emoji-float cursor-default select-none">
-            📅🤤🍱
-        </div>
-        
-        <!-- Teks Pertanyaan -->
-        <h1 class="text-2xl md:text-3xl font-extrabold text-orange-800 mb-3 leading-tight">
-            Jangan pura-pura lupa ya...
-        </h1>
-        <p class="text-orange-900 mb-8 font-bold text-lg">
-            Hari Rabu ini bawain aku makanan kan? 🥺
-        </p>
-        
-        <!-- Area Tombol -->
-        <div class="flex justify-center items-center gap-4 md:gap-6 h-16 relative">
-            <button id="yes-btn" class="bg-orange-600 text-white font-bold py-3 px-6 md:px-8 rounded-full shadow-[0_8px_20px_rgba(234,88,12,0.4)] hover:bg-orange-700 hover:scale-110 active:scale-95 text-base md:text-lg whitespace-nowrap">
-                Iya, siap Rabu! 🛵
-            </button>
-            <button id="no-btn" class="bg-white text-orange-800 font-bold py-3 px-6 md:px-8 rounded-full shadow-[0_8px_15px_rgba(0,0,0,0.1)] hover:bg-orange-50 text-base md:text-lg border-2 border-orange-200">
-                Gak deh
-            </button>
-        </div>
-    </div>
-
-    <!-- Container Sukses (Awalnya Tersembunyi) -->
-    <div id="success-container" class="hidden absolute inset-0 flex-col items-center justify-center z-50 transition-opacity duration-500">
-        <div class="glass-card p-10 rounded-3xl shadow-2xl text-center max-w-sm w-11/12">
-            <div class="text-8xl mb-6 drop-shadow-md">
-                🎉🍔🥰
-            </div>
-            <h1 class="text-3xl font-extrabold text-orange-800 mb-4 drop-shadow-sm">
-                ASIIIK! DEAL YA!
-            </h1>
-            <p class="text-lg text-orange-900 font-bold mb-6">
-                Aku tungguin makanannya hari Rabu! Awas aja kalau lupa... 😋
-            </p>
-            
-            <!-- Tombol untuk membagikan/pesan tambahan -->
-            <button onclick="takeScreenshotOrShare()" class="bg-gradient-to-r from-orange-500 to-yellow-500 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:opacity-90 transition-opacity w-full">
-                Screenshot Buat Bukti Hari Rabu 📸
-            </button>
-        </div>
-    </div>
-
-    <script>
-        const noBtn = document.getElementById('no-btn');
-        const yesBtn = document.getElementById('yes-btn');
-        const mainContainer = document.getElementById('main-container');
-        const successContainer = document.getElementById('success-container');
-        
-        let yesScale = 1;
-        let dodgeCount = 0;
-
-        // Fungsi untuk membuat tombol 'No' kabur
-        const moveNoButton = () => {
-            dodgeCount++;
-            
-            noBtn.style.position = 'fixed';
-
-            // Hitung ruang yang tersedia di layar
-            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
-
-            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
-            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
-
-            noBtn.style.left = `${randomX}px`;
-            noBtn.style.top = `${randomY}px`;
-
-            // Efek tambahan: Tombol Yes menjadi semakin besar
-            yesScale += 0.2;
-            yesBtn.style.transform = `scale(${yesScale})`;
-            
-            // Teks makin maksa untuk hari Rabu
-            if (dodgeCount === 2) yesBtn.innerText = "Ayolah, hari Rabu! 🥺";
-            if (dodgeCount === 4) yesBtn.innerText = "Rabu beliin pokoknya! 🍗";
-            if (dodgeCount === 6) yesBtn.innerText = "FIX HARI RABU! 🍱";
-            if (dodgeCount === 8) yesBtn.innerText = "KLIK IYA CEPET! 🚀";
-        };
-
-        // Event listener 
-        noBtn.addEventListener('mouseover', moveNoButton);
-        noBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault(); 
-            moveNoButton();
-        });
-        noBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            moveNoButton();
-        });
-
-        // Event listener tombol 'Yes'
-        yesBtn.addEventListener('click', () => {
-            mainContainer.classList.add('hidden');
-            successContainer.classList.remove('hidden');
-            successContainer.classList.add('flex');
-            createFoodConfetti();
-        });
-
-        // Hujan makanan
-        function createFoodConfetti() {
-            const foods = ['🍕', '🍔', '🍟', '🍣', '🍱', '🍩', '🍦', '🍗', '📅'];
-            for (let i = 0; i < 50; i++) {
-                const confetti = document.createElement('div');
-                confetti.classList.add('confetti');
-                
-                confetti.innerText = foods[Math.floor(Math.random() * foods.length)];
-                confetti.style.left = `${Math.random() * 100}vw`;
-                confetti.style.top = `-50px`;
-                confetti.style.opacity = Math.random() * 0.5 + 0.5; 
-                
-                const duration = Math.random() * 3 + 2;
-                confetti.style.animation = `fall ${duration}s linear forwards`;
-                confetti.style.animationDelay = `${Math.random() * 2}s`;
-                
-                document.body.appendChild(confetti);
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.1);
+                opacity: 0;
             }
         }
 
-        function takeScreenshotOrShare() {
-            alert("Deal ya hari Rabu! Jangan lupa screenshot ini dan kirim ke aku buat janji tertulis! 📝😋");
+        /* Pastikan semua tombol merespons tap layar sentuh secara instan */
+        button {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
         }
+
+        /* Transisi mulus untuk tombol yang kabur */
+        #btn-no {
+            transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.2s ease,
+                        background-color 0.3s ease;
+        }
+
+        #btn-yes {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        box-shadow 0.3s ease;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 94, 0.3);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative text-slate-800">
+
+    <!-- Canvas Confetti untuk Perayaan -->
+    <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Container Dekorasi Background -->
+    <div id="bg-particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Main Card Container -->
+    <main id="main-card" class="relative z-10 w-full max-w-md bg-white/85 backdrop-blur-xl border border-white/90 shadow-[0_20px_50px_rgba(244,63,94,0.15)] rounded-3xl p-6 sm:p-8 transition-all duration-500">
+        
+        <!-- STEP 1: HALAMAN AJAKAN TRICKY -->
+        <section id="step-invite" class="flex flex-col items-center text-center">
+            <!-- Badge Atas -->
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-600 mb-5 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                Undangan Spesial Malam Minggu ✨
+            </span>
+
+            <!-- Maskot SVG Menggemaskan (Ekspresi Berubah Dinamis) -->
+            <div id="mascot-container" class="w-32 h-32 sm:w-36 sm:h-36 mb-4 animate-float flex items-center justify-center pointer-events-none">
+                <svg id="mascot-svg" viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                    <!-- Telinga Kiri & Kanan -->
+                    <path d="M45 75 C30 35, 70 30, 82 62 Z" fill="#fda4af" stroke="#fb7185" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M155 75 C170 35, 130 30, 118 62 Z" fill="#fda4af" stroke="#fb7185" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M52 70 C43 46, 67 43, 75 63 Z" fill="#ffe4e6"/>
+                    <path d="M148 70 C157 46, 133 43, 125 63 Z" fill="#ffe4e6"/>
+                    
+                    <!-- Kepala Bulat -->
+                    <ellipse cx="100" cy="112" rx="68" ry="58" fill="#fff1f2" stroke="#fb7185" stroke-width="4"/>
+                    
+                    <!-- Pipi Merona -->
+                    <ellipse cx="62" cy="122" rx="11" ry="6" fill="#fda4af" opacity="0.7"/>
+                    <ellipse cx="138" cy="122" rx="11" ry="6" fill="#fda4af" opacity="0.7"/>
+
+                    <!-- Mata Normal / Happy -->
+                    <g id="eyes-happy">
+                        <circle cx="72" cy="105" r="7" fill="#334155"/>
+                        <circle cx="74" cy="102" r="2.5" fill="#ffffff"/>
+                        <circle cx="128" cy="105" r="7" fill="#334155"/>
+                        <circle cx="130" cy="102" r="2.5" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Mata Memelas (Muncul saat tombol 'Nggak' disentuh) -->
+                    <g id="eyes-pleading" class="hidden">
+                        <circle cx="72" cy="105" r="9" fill="#334155"/>
+                        <circle cx="75" cy="101" r="3.5" fill="#ffffff"/>
+                        <circle cx="69" cy="108" r="1.5" fill="#ffffff"/>
+                        <circle cx="128" cy="105" r="9" fill="#334155"/>
+                        <circle cx="131" cy="101" r="3.5" fill="#ffffff"/>
+                        <circle cx="125" cy="108" r="1.5" fill="#ffffff"/>
+                        <!-- Alis sedih -->
+                        <path d="M58 92 Q72 86 82 94" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M142 92 Q128 86 118 94" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Mata Love (Muncul saat tombol 'Mau' diklik) -->
+                    <g id="eyes-love" class="hidden">
+                        <path d="M72 112 C60 102, 64 92, 72 99 C80 92, 84 102, 72 112 Z" fill="#f43f5e"/>
+                        <path d="M128 112 C116 102, 120 92, 128 99 C136 92, 140 102, 128 112 Z" fill="#f43f5e"/>
+                    </g>
+
+                    <!-- Mulut Dinamis -->
+                    <path id="mouth-path" d="M88 122 Q100 134 112 122" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+
+                    <!-- Hati Kecil Melayang di Samping -->
+                    <path d="M168 55 C160 47, 163 38, 168 44 C173 38, 176 47, 168 55 Z" fill="#f43f5e" class="animate-pulse"/>
+                </svg>
+            </div>
+
+            <!-- Judul Utama -->
+            <h1 id="greeting-title" class="font-display text-2xl sm:text-3xl font-bold text-slate-800 leading-tight mb-2">
+                Hai Kamu, Jalan Yuk? ✨
+            </h1>
+
+            <!-- Teks Deskripsi / Rayuan Dinamis -->
+            <p id="tease-message" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-7 min-h-[3rem] flex items-center justify-center px-2">
+                Malam minggu masa di rumah aja? Temenin aku cari angin segar, ngopi, atau jajan enak malam ini yuk!
+            </p>
+
+            <!-- Area Tombol Pilihan -->
+            <div id="buttons-wrapper" class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 min-h-[64px] relative">
+                <!-- Tombol MAU (Selalu siap diklik & z-index tertinggi agar tidak pernah tertutup) -->
+                <button type="button" id="btn-yes" 
+                    class="relative z-30 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-rose-500/30 active:scale-95 cursor-pointer">
+                    Mau Banget! ❤️
+                </button>
+
+                <!-- Tombol NGGAK (Tricky: Lari-lari & berubah jadi MAU) -->
+                <button type="button" id="btn-no" 
+                    class="relative z-20 px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-display font-semibold text-sm sm:text-base border border-slate-200/80 shadow-sm cursor-pointer">
+                    Nggak Dulu 🙈
+                </button>
+            </div>
+
+            <!-- Counter percobaan kecil (lucu-lucuan) -->
+            <p id="attempt-hint" class="text-[11px] text-slate-400 mt-5 opacity-0 transition-opacity duration-300">
+                Sistem mendeteksi tombol penolakan sedang mengalami gangguan teknis 🤭
+            </p>
+        </section>
+
+        <!-- STEP 2: PILIH RENCANA JALAN (MUNCUL SETELAH KLIK MAU) -->
+        <section id="step-plan" class="hidden flex-col items-center text-center">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 mb-3">
+                🎉 Yeay! Resmi Deal Malam Minggu Ini!
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mb-1.5">
+                Tahu Aja Pilihan Terbaik! 🥰
+            </h2>
+            <p class="text-slate-500 text-xs sm:text-sm mb-5">
+                Biar malam minggunya makin seru, kamu bebas pilih kita mau ngapain malam ini:
+            </p>
+
+            <!-- Pilihan Aktivitas -->
+            <div class="w-full grid grid-cols-2 gap-2.5 mb-6 text-left" id="activity-grid">
+                <button type="button" data-activity="☕ Ngopi & Deep Talk" onclick="selectActivity(this)" 
+                    class="activity-card p-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50/80 transition-all flex flex-col gap-1 cursor-pointer">
+                    <span class="text-xl">☕</span>
+                    <span class="font-display font-bold text-sm text-slate-800">Ngopi Santai</span>
+                    <span class="text-[11px] text-slate-500">Cari cafe estetik & ngobrol</span>
+                </button>
+
+                <button type="button" data-activity="🍜 Hunting Kuliner Enak" onclick="selectActivity(this)" 
+                    class="activity-card p-3.5 rounded-2xl border-2 border-slate-200/80 bg-white/60 hover:border-rose-300 transition-all flex flex-col gap-1 cursor-pointer">
+                    <span class="text-xl">🍜</span>
+                    <span class="font-display font-bold text-sm text-slate-800">Hunting Kuliner</span>
+                    <span class="text-[11px] text-slate-500">Jajan makanan favorit kamu</span>
+                </button>
+
+                <button type="button" data-activity="🌃 Keliling Kota / City Light" onclick="selectActivity(this)" 
+                    class="activity-card col-span-2 p-3.5 rounded-2xl border-2 border-slate-200/80 bg-white/60 hover:border-rose-300 transition-all flex flex-col gap-1 cursor-pointer">
+                    <span class="text-xl">🌃</span>
+                    <span class="font-display font-bold text-sm text-slate-800">City Light</span>
+                    <span class="text-[11px] text-slate-500">Keliling kota menikmati suasana malam ini</span>
+                </button>
+            </div>
+
+            <!-- Tombol Konfirmasi ke WhatsApp & Copy -->
+            <div class="w-full flex flex-col gap-2.5">
+                <button type="button" onclick="sendToWhatsApp()" 
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                    Kirim Jawaban ke WhatsApp
+                </button>
+
+                <button type="button" onclick="copyResponseText()" 
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 font-medium text-xs transition-all cursor-pointer">
+                    Salin Teks Jawaban 📋
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Tombol Pengaturan Link (Pojok Kanan Bawah) -->
+    <button type="button" onclick="toggleModal(true)" title="Atur Nama & Nomor WA"
+        class="fixed bottom-4 right-4 z-40 p-2.5 rounded-full bg-white/80 hover:bg-white text-slate-500 hover:text-rose-500 shadow-md backdrop-blur-md transition-all opacity-60 hover:opacity-100 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+    </button>
+
+    <!-- Modal Kustomisasi Link (Untuk Pembuat Link) -->
+    <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-lg text-slate-800">Kustomisasi Undangan ⚙️</h3>
+                <button type="button" onclick="toggleModal(false)" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">
+                Isi data di bawah ini untuk membuat link khusus yang langsung mengarah ke WhatsApp kamu saat dia klik "Kirim".
+            </p>
+            <div class="space-y-3 mb-5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Panggilan Dia</label>
+                    <input type="text" id="input-her-name" placeholder="Contoh: Dinda" 
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-rose-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Kamu (Awali 62)</label>
+                    <input type="tel" id="input-wa-number" placeholder="Contoh: 6281234567890" 
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-rose-400">
+                </div>
+            </div>
+            <div class="flex flex-col gap-2">
+                <button type="button" onclick="generateAndCopyCustomLink()" 
+                    class="w-full py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-sm shadow-md cursor-pointer transition-all">
+                    Buat & Salin Link Khusus 🔗
+                </button>
+                <button type="button" onclick="applyPreviewSettings()" 
+                    class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs cursor-pointer transition-all">
+                    Terapkan di Layar Ini
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-800/90 text-white text-xs font-medium shadow-lg backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none -translate-y-4">
+        Pesan tersalin!
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * KONFIGURASI UTAMA (Bisa diedit langsung di sini sebelum upload ke GitHub)
+         * ============================================================================
+         */
+        const DEFAULT_CONFIG = {
+            herName: "Kamu",                 // Ganti dengan nama dia, misal: "Alya"
+            whatsappNumber: "6281224222914", // Nomor WA otomatis terhubung ke 081224222914
+        };
+
+        // Membaca parameter dari URL jika ada (contoh: index.html?to=Alya&wa=62812345678)
+        const urlParams = new URLSearchParams(window.location.search);
+        let config = {
+            herName: urlParams.get('to') || DEFAULT_CONFIG.herName,
+            whatsappNumber: urlParams.get('wa') || DEFAULT_CONFIG.whatsappNumber
+        };
+
+        // State aplikasi
+        let noAttempts = 0;
+        let selectedActivity = "☕ Ngopi & Deep Talk";
+        let isConvertedToYes = false;
+
+        // Daftar rayuan lucu setiap kali dia mencoba menekan tombol "Nggak"
+        const teaseMessages = [
+            "Eits, tombolnya licin! Coba pencet yang warna pink aja deh 😉",
+            "Yakin malam minggu mau di rumah aja? Nanti nyesel lho 🥺",
+            "Yah, tombol 'Nggak'-nya lagi ngambek nggak mau dipencet 🙈",
+            "Ayolah, aku janji malam ini bakal seru dan nggak ngebosenin! ✨",
+            "Tombol penolakan sudah menyerah, sekarang cuma ada pilihan jalan! 💖"
+        ];
+
+        const noButtonLabels = [
+            "Eits, meleset! 😜",
+            "Nggak bisa! 🙈",
+            "Masih lari~ 🏃‍♂️",
+            "Oke deh, GAS JALAN! 💖"
+        ];
+
+        // Referensi Elemen DOM
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const teaseMsgEl = document.getElementById('tease-message');
+        const greetingTitleEl = document.getElementById('greeting-title');
+        const attemptHintEl = document.getElementById('attempt-hint');
+        const stepInvite = document.getElementById('step-invite');
+        const stepPlan = document.getElementById('step-plan');
+
+        /**
+         * Inisialisasi tampilan awal berdasarkan konfigurasi nama
+         */
+        function initApp() {
+            const cleanName = config.herName.trim() || "Kamu";
+            greetingTitleEl.textContent = `Hai ${cleanName}, Jalan Yuk? ✨`;
+            document.getElementById('input-her-name').value = cleanName === "Kamu" ? "" : cleanName;
+            document.getElementById('input-wa-number').value = config.whatsappNumber;
+            createFloatingHearts();
+        }
+
+        /**
+         * Efek Suara Sintetis Ringan menggunakan Tone.js (Aman dengan try/catch)
+         */
+        function playSound(type) {
+            try {
+                if (typeof Tone === 'undefined') return;
+                if (Tone.context.state !== 'running') {
+                    Tone.start().catch(() => {});
+                }
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.01, decay: 0.12, sustain: 0, release: 0.1 }
+                }).toDestination();
+                synth.volume.value = -12;
+
+                if (type === 'dodge') {
+                    synth.triggerAttackRelease("E5", "32n");
+                } else if (type === 'yes') {
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.16);
+                    synth.triggerAttackRelease("C6", "8n", now + 0.24);
+                } else if (type === 'tap') {
+                    synth.triggerAttackRelease("G5", "32n");
+                }
+            } catch (err) {
+                // Abaikan error audio jika browser memblokir autoplay
+            }
+        }
+
+        /**
+         * Mengubah ekspresi maskot SVG
+         */
+        function setMascotExpression(mood) {
+            document.getElementById('eyes-happy').classList.add('hidden');
+            document.getElementById('eyes-pleading').classList.add('hidden');
+            document.getElementById('eyes-love').classList.add('hidden');
+            const mouth = document.getElementById('mouth-path');
+
+            if (mood === 'pleading') {
+                document.getElementById('eyes-pleading').classList.remove('hidden');
+                mouth.setAttribute('d', 'M90 128 Q100 120 110 128');
+            } else if (mood === 'love') {
+                document.getElementById('eyes-love').classList.remove('hidden');
+                mouth.setAttribute('d', 'M84 120 Q100 138 116 120');
+            } else {
+                document.getElementById('eyes-happy').classList.remove('hidden');
+                mouth.setAttribute('d', 'M88 122 Q100 134 112 122');
+            }
+        }
+
+        /**
+         * Logika Tricky saat tombol "Nggak Dulu" didekati atau disentuh
+         */
+        function dodgeButton() {
+            if (isConvertedToYes) return;
+
+            noAttempts++;
+            playSound('dodge');
+            setMascotExpression('pleading');
+
+            // Tampilkan hint lucu di bawah
+            attemptHintEl.classList.remove('opacity-0');
+
+            // Ganti teks rayuan
+            const msgIndex = Math.min(noAttempts - 1, teaseMessages.length - 1);
+            teaseMsgEl.textContent = teaseMessages[msgIndex];
+
+            // Perbesar tombol "Mau Banget!" secara bertahap (maksimal 1.45x agar tetap rapi)
+            const newScale = Math.min(1 + noAttempts * 0.11, 1.45);
+            btnYes.style.transform = `scale(${newScale})`;
+
+            // Setelah 4 kali percobaan, tombol penolakan menyerah dan berubah jadi tombol MAU!
+            if (noAttempts >= 4) {
+                isConvertedToYes = true;
+                btnNo.textContent = noButtonLabels[3];
+                btnNo.classList.remove('bg-slate-100', 'hover:bg-slate-200', 'text-slate-600', 'border-slate-200/80');
+                btnNo.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-rose-500', 'text-white', 'font-bold', 'shadow-lg', 'shadow-rose-500/30', 'border-transparent');
+                return;
+            }
+
+            // Update label tombol "Nggak"
+            const labelIndex = Math.min(noAttempts - 1, noButtonLabels.length - 2);
+            btnNo.textContent = noButtonLabels[labelIndex];
+
+            // Pindahkan btnNo ke document.body agar position: fixed tidak terkurung oleh backdrop-blur pada <main>
+            if (btnNo.parentElement !== document.body) {
+                document.body.appendChild(btnNo);
+            }
+
+            // Hitung koordinat acak di dalam viewport yang aman & tidak menumpuk dengan btnYes
+            const padding = 20;
+            const btnRect = btnNo.getBoundingClientRect();
+            const yesRect = btnYes.getBoundingClientRect();
+            const btnWidth = btnRect.width || 150;
+            const btnHeight = btnRect.height || 50;
+
+            const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+            const maxY = Math.max(padding, window.innerHeight - btnHeight - padding - 60);
+
+            let randomX = padding;
+            let randomY = padding;
+            let tries = 0;
+
+            // Cari posisi yang tidak bertabrakan dengan tombol "Mau Banget!"
+            while (tries < 25) {
+                randomX = Math.floor(Math.random() * (maxX - padding + 1)) + padding;
+                randomY = Math.floor(Math.random() * (maxY - padding + 1)) + padding;
+
+                const overlapsYes = !(
+                    randomX + btnWidth + 16 < yesRect.left ||
+                    randomX - 16 > yesRect.right ||
+                    randomY + btnHeight + 16 < yesRect.top ||
+                    randomY - 16 > yesRect.bottom
+                );
+
+                if (!overlapsYes) break;
+                tries++;
+            }
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+            btnNo.style.zIndex = '25';
+        }
+
+        // Pasang event listener untuk desktop (hover) dan mobile (touch/click)
+        btnNo.addEventListener('mouseenter', () => {
+            if (!isConvertedToYes) dodgeButton();
+        });
+
+        btnNo.addEventListener('touchstart', (e) => {
+            if (!isConvertedToYes) {
+                e.preventDefault();
+                dodgeButton();
+            }
+        }, { passive: false });
+
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (isConvertedToYes) {
+                handleYesClick();
+            } else {
+                dodgeButton();
+            }
+        });
+
+        btnYes.addEventListener('click', (e) => {
+            e.preventDefault();
+            handleYesClick();
+        });
+
+        /**
+         * Handler saat tombol "Mau Banget!" (atau tombol yang sudah berubah jadi Mau) diklik
+         */
+        function handleYesClick() {
+            // Sembunyikan tombol kabur jika sempat dipindah ke document.body
+            if (btnNo) {
+                btnNo.style.display = 'none';
+            }
+
+            setMascotExpression('love');
+
+            // Transisi langsung ke Step 2 (Pilihan Aktivitas Malam Minggu)
+            stepInvite.classList.add('hidden');
+            stepPlan.classList.remove('hidden');
+            stepPlan.classList.add('flex');
+
+            // Jalankan audio & confetti setelah UI berpindah
+            playSound('yes');
+            launchConfetti();
+        }
+
+        /**
+         * Memilih kartu aktivitas malam minggu
+         */
+        function selectActivity(element) {
+            playSound('tap');
+            selectedActivity = element.getAttribute('data-activity');
+            document.querySelectorAll('.activity-card').forEach(card => {
+                card.classList.remove('border-rose-500', 'bg-rose-50/80');
+                card.classList.add('border-slate-200/80', 'bg-white/60');
+            });
+            element.classList.remove('border-slate-200/80', 'bg-white/60');
+            element.classList.add('border-rose-500', 'bg-rose-50/80');
+        }
+
+        /**
+         * Menyusun teks pesan balasan khusus Malam Minggu
+         */
+        function buildReplyMessage() {
+            return `Hai! Aku mau diajak malam mingguan nih 🥰✨\n\n` +
+                   `• Pilihan aku malam ini: *${selectedActivity}*\n\n` +
+                   `Kabarin ya kalau udah siap jemput! 🚗💨`;
+        }
+
+        /**
+         * Membuka WhatsApp dengan pesan otomatis
+         */
+        function sendToWhatsApp() {
+            playSound('tap');
+            const message = encodeURIComponent(buildReplyMessage());
+            let cleanPhone = (config.whatsappNumber || "").replace(/\D/g, '');
+            if (cleanPhone.startsWith('0')) {
+                cleanPhone = '62' + cleanPhone.slice(1);
+            }
+            
+            const waUrl = cleanPhone 
+                ? `https://wa.me/${cleanPhone}?text=${message}`
+                : `https://api.whatsapp.com/send?text=${message}`;
+                
+            window.open(waUrl, '_blank');
+        }
+
+        /**
+         * Menyalin teks jawaban ke clipboard (aman di dalam iframe)
+         */
+        function copyResponseText() {
+            playSound('tap');
+            const text = buildReplyMessage();
+            copyToClipboard(text, "Teks jawaban berhasil disalin! 📋");
+        }
+
+        /**
+         * Helper copy to clipboard menggunakan execCommand sebagai fallback aman
+         */
+        function copyToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast("Gagal menyalin teks.");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        /**
+         * Menampilkan notifikasi toast halus
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        /**
+         * Kontrol Modal Kustomisasi Link
+         */
+        function toggleModal(show) {
+            const modal = document.getElementById('customizer-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function applyPreviewSettings() {
+            const nameVal = document.getElementById('input-her-name').value.trim();
+            const waVal = document.getElementById('input-wa-number').value.trim();
+            config.herName = nameVal || "Kamu";
+            config.whatsappNumber = waVal;
+            greetingTitleEl.textContent = `Hai ${config.herName}, Jalan Yuk? ✨`;
+            toggleModal(false);
+            showToast("Pengaturan diterapkan! ✨");
+        }
+
+        function generateAndCopyCustomLink() {
+            const nameVal = document.getElementById('input-her-name').value.trim();
+            const waVal = document.getElementById('input-wa-number').value.trim().replace(/\D/g, '');
+            
+            const baseUrl = window.location.origin + window.location.pathname;
+            const params = new URLSearchParams();
+            if (nameVal) params.set('to', nameVal);
+            if (waVal) params.set('wa', waVal);
+
+            const fullUrl = params.toString() ? `${baseUrl}?${params.toString()}` : baseUrl;
+            copyToClipboard(fullUrl, "Link siap kirim berhasil disalin! 🔗");
+            applyPreviewSettings();
+        }
+
+        /**
+         * Membuat dekorasi partikel hati melayang di latar belakang
+         */
+        function createFloatingHearts() {
+            const container = document.getElementById('bg-particles');
+            const symbols = ['❤️', '💖', '✨', '🌸', '💕'];
+            
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-heart text-lg sm:text-xl';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.animationDuration = `${8 + Math.random() * 10}s`;
+                el.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(el);
+            }
+        }
+
+        /**
+         * Animasi Confetti Canvas saat dia setuju jalan
+         */
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#f43f5e', '#ec4899', '#8b5cf6', '#f59e0b', '#10b981', '#3b82f6'];
+            const pieces = [];
+
+            for (let i = 0; i < 110; i++) {
+                pieces.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.7) * 16 - 4,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    gravity: 0.35
+                });
+            }
+
+            let frame = 0;
+            function update() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.rotation += p.vRot;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                });
+
+                frame++;
+                if (frame < 140) {
+                    requestAnimationFrame(update);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            update();
+        }
+
+        // Menyesuaikan ukuran canvas saat layar diubah ukurannya
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Jalankan inisialisasi saat halaman dimuat
+        window.onload = initApp;
     </script>
 </body>
 </html>
+```
